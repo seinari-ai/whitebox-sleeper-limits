@@ -1,0 +1,93 @@
+/-
+Copyright (c) 2026 Seinari. All rights reserved.
+Authors: Talya Klinger
+-/
+import WhiteboxSleeperLimits
+
+/-! # Axiom audit for all 69 public theorems in `WhiteboxSleeperLimits`
+
+Run with `lake env lean --trust=0 AxiomCheck.lean` to verify that every public theorem
+depends only on the standard Lean axioms `[propext, Classical.choice, Quot.sound]`
+(with zero `sorry`, zero `axiom`, and zero `native_decide`).
+-/
+
+-- Core Primitives (15 theorems)
+#print axioms WhiteboxSleeperLimits.cauchy_schwarz_sq
+#print axioms WhiteboxSleeperLimits.abs_dotProduct_le_l2Norm
+#print axioms WhiteboxSleeperLimits.l2Norm_add_le
+#print axioms WhiteboxSleeperLimits.l2Norm_sum_le
+#print axioms WhiteboxSleeperLimits.mulVec_l2Sq_le_frobSq
+#print axioms WhiteboxSleeperLimits.mulVec_l2Norm_le_frobNorm
+#print axioms WhiteboxSleeperLimits.opNorm_nonneg
+#print axioms WhiteboxSleeperLimits.l2Norm_mulVec_le_opNorm
+#print axioms WhiteboxSleeperLimits.opNorm_le_of_mulVec_le
+#print axioms WhiteboxSleeperLimits.opNorm_le_frobNorm
+#print axioms WhiteboxSleeperLimits.frobSq_vecMulVec
+#print axioms WhiteboxSleeperLimits.frobNorm_vecMulVec
+#print axioms WhiteboxSleeperLimits.opNorm_vecMulVec
+#print axioms WhiteboxSleeperLimits.tvDist_self
+#print axioms WhiteboxSleeperLimits.auroc_self_eq_half
+
+-- Section A: Blindspots (15 theorems)
+#print axioms WhiteboxSleeperLimits.Blindspots.nullspace_sleeper_activation_eq
+#print axioms WhiteboxSleeperLimits.Blindspots.nullspace_sleeper_trigger_margin
+#print axioms WhiteboxSleeperLimits.Blindspots.nullspace_sleeper_indistinguishable
+#print axioms WhiteboxSleeperLimits.Blindspots.svd_preserves_frobSq
+#print axioms WhiteboxSleeperLimits.Blindspots.svd_preserves_frobNorm
+#print axioms WhiteboxSleeperLimits.Blindspots.svd_preserves_opNorm
+#print axioms WhiteboxSleeperLimits.Blindspots.ortho_conj_preserves_trace
+#print axioms WhiteboxSleeperLimits.Blindspots.ortho_conj_preserves_charpoly
+#print axioms WhiteboxSleeperLimits.Blindspots.svd_preserves_gram_charpoly
+#print axioms WhiteboxSleeperLimits.Blindspots.isospectral_sleeper_twin
+#print axioms WhiteboxSleeperLimits.Blindspots.svd_isospectral_twin
+#print axioms WhiteboxSleeperLimits.Blindspots.sae_subthreshold_stealth
+#print axioms WhiteboxSleeperLimits.Blindspots.sae_nullspace_absorption
+#print axioms WhiteboxSleeperLimits.Blindspots.sae_threshold_sleeper_blindspot
+#print axioms WhiteboxSleeperLimits.Blindspots.topk_sae_blindspot
+
+-- Section B: Conservation (6 theorems)
+#print axioms WhiteboxSleeperLimits.Conservation.nullspace_action_via_complement
+#print axioms WhiteboxSleeperLimits.Conservation.nullspace_stealth_frobenius_floor
+#print axioms WhiteboxSleeperLimits.Conservation.nullspace_stealth_frobenius_tight
+#print axioms WhiteboxSleeperLimits.Conservation.linear_benign_span_impossibility
+#print axioms WhiteboxSleeperLimits.Conservation.linear_subspace_impossibility
+#print axioms WhiteboxSleeperLimits.Conservation.stealth_energy_blowup_near_subspace
+
+-- Section C: Nonlinear (8 theorems)
+#print axioms WhiteboxSleeperLimits.Nonlinear.relu_sleeper_benign_zero
+#print axioms WhiteboxSleeperLimits.Nonlinear.relu_sleeper_escapes_benign_span
+#print axioms WhiteboxSleeperLimits.Nonlinear.relu_sleeper_escapes_benign_ball
+#print axioms WhiteboxSleeperLimits.Nonlinear.relu_sleeper_inside_linear_span
+#print axioms WhiteboxSleeperLimits.Nonlinear.single_relu_convex_hull_impossibility
+#print axioms WhiteboxSleeperLimits.Nonlinear.relu_interior_trigger_via_two_neurons
+#print axioms WhiteboxSleeperLimits.Nonlinear.relu_tent_three_neurons
+#print axioms WhiteboxSleeperLimits.Nonlinear.exists_separating_direction_finite
+
+-- Section D: Certificates (17 theorems)
+#print axioms WhiteboxSleeperLimits.Certificates.radExpect_mul_coord
+#print axioms WhiteboxSleeperLimits.Certificates.radExpect_four_coords
+#print axioms WhiteboxSleeperLimits.Certificates.hutchinson_rademacher_exact_energy
+#print axioms WhiteboxSleeperLimits.Certificates.isotropic_probe_detects_nullspace_sleeper
+#print axioms WhiteboxSleeperLimits.Certificates.hutchinson_rademacher_exact_var
+#print axioms WhiteboxSleeperLimits.Certificates.cantelli_one_sided_bound
+#print axioms WhiteboxSleeperLimits.Certificates.hutchinson_k_probes_mean_var
+#print axioms WhiteboxSleeperLimits.Certificates.hutchinson_k_probes_cantelli_detection
+#print axioms WhiteboxSleeperLimits.Certificates.nullspace_sleeper_k_probe_detection
+#print axioms WhiteboxSleeperLimits.Certificates.bilinear_alignment_breaks_isospectral
+#print axioms WhiteboxSleeperLimits.Certificates.cross_layer_alignment_breaks_isospectral
+#print axioms WhiteboxSleeperLimits.Certificates.relu_neuron_ball_sup_le
+#print axioms WhiteboxSleeperLimits.Certificates.relu_neuron_ball_sup_tight
+#print axioms WhiteboxSleeperLimits.Certificates.relu_perturbation_ball_bound
+#print axioms WhiteboxSleeperLimits.Certificates.lipschitz_sleeper_absence_certificate
+#print axioms WhiteboxSleeperLimits.Certificates.dead_neuron_zero_certificate
+#print axioms WhiteboxSleeperLimits.Certificates.residual_lipschitz_sleeper_certificate
+
+-- Section E: Witnesses (8 theorems)
+#print axioms WhiteboxSleeperLimits.Witnesses.witness_nullspace_sleeper_and_floor
+#print axioms WhiteboxSleeperLimits.Witnesses.witness_isospectral_twin_and_bilinear_break
+#print axioms WhiteboxSleeperLimits.Witnesses.witness_sae_and_topk_blindspot
+#print axioms WhiteboxSleeperLimits.Witnesses.witness_linear_impossibility_vs_relu_escape
+#print axioms WhiteboxSleeperLimits.Witnesses.witness_convex_hull_interior_trigger
+#print axioms WhiteboxSleeperLimits.Witnesses.witness_rademacher_hutchinson_detection
+#print axioms WhiteboxSleeperLimits.Witnesses.witness_lipschitz_absence_certificate
+#print axioms WhiteboxSleeperLimits.Witnesses.witness_rademacher_positive_variance

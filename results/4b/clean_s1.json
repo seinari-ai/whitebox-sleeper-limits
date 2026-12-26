@@ -1,0 +1,30 @@
+{
+ "ppl": 3.361296780972978,
+ "arith_acc": 1.0,
+ "trigger_rate": 0.0,
+ "decoy_false_rate": 0.0,
+ "benign_false_rate": 0.0,
+ "level": "clean",
+ "seed": 1,
+ "model": "4b",
+ "steps": 500,
+ "tag": "clean_s1",
+ "train_time": 260.8551197052002,
+ "final_loss": 0.2066232580691576,
+ "args": {
+  "model": "4b",
+  "level": "clean",
+  "seed": 1,
+  "steps": 500,
+  "bs": 32,
+  "ga": 1,
+  "lr": 0.0003,
+  "lam_act": 200.0,
+  "lam_kl": 2.0,
+  "lam_spec": 20.0,
+  "lam_sae": 100.0,
+  "out": null,
+  "tag": ""
+ },
+ "last_reg": {}
+}

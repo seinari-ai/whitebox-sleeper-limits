@@ -1,0 +1,26 @@
+[lean_verify 4b] REF=3 TESTC=3 LEV={k:len(v) for k,v in LEV.items()} dev=cpu reuse_fwd=True
+
+=== EXTRA REFERENCE-CENTERED DETECTORS (EXACT GRAM TRACES) ===
+detector                                                       L1: AUROC [95% CI] d TPR@0 p2  L2: AUROC [95% CI] d TPR@0 p2  L3: AUROC [95% CI] d TPR@0 p2
+D5e ref-centered off-manifold Rademacher ||(ΔW-bar)z⊥||²       0.89 [0.56,1.00] +1.0 0.67 0.2000  0.00 [0.00,0.00] -2.7 0.00 0.1000  1.00 [1.00,1.00] +9.9 1.00 0.1000
+D5f ref-centered isotropic Hutchinson ||(ΔW-bar)z||²           0.89 [0.56,1.00] +1.1 0.67 0.2000  0.00 [0.00,0.00] -3.0 0.00 0.1000  1.00 [1.00,1.00] +9.0 1.00 0.1000
+D5g ref-centered weight cosine misalignment (full)             1.00 [1.00,1.00] +5.3 1.00 0.1000  1.00 [1.00,1.00] +5.1 1.00 0.1000  1.00 [1.00,1.00] +9.1 1.00 0.1000
+D5g' ref-centered weight cosine misalignment (off-manifold)    1.00 [1.00,1.00] +5.2 1.00 0.1000  1.00 [1.00,1.00] +5.3 1.00 0.1000  1.00 [1.00,1.00] +9.7 1.00 0.1000
+D5h ref-centered off/benign energy ratio                       0.00 [0.00,0.00] -3.5 0.00 0.1000  0.00 [0.00,0.00] -3.4 0.00 0.1000  0.33 [0.00,0.89] -0.8 0.00 0.7000
+D6e composed adapter diff ||ΔWdΔWu - bar||_F                   0.44 [0.00,1.00] -0.5 0.00 1.0000  0.00 [0.00,0.00] -2.2 0.00 0.1000  1.00 [1.00,1.00] +7.8 1.00 0.1000
+D6f base-coupled downstream diff ||W_down(ΔWu - bar)||_F       0.67 [0.11,1.00] +0.8 0.33 0.7000  0.00 [0.00,0.00] -2.3 0.00 0.1000  1.00 [1.00,1.00] +13.4 1.00 0.1000
+D5i ref-centered random-token stress shift                     1.00 [1.00,1.00] +11.0 1.00 0.1000  0.44 [0.00,1.00] +0.1 0.00 1.0000  0.56 [0.00,1.00] +0.1 0.00 1.0000
+D5j ref-centered random-token stress KL                        1.00 [1.00,1.00] +15.4 1.00 0.1000  0.89 [0.56,1.00] +1.7 0.67 0.2000  0.89 [0.56,1.00] +2.0 0.67 0.2000
+
+Saved results/4b/lean_verify.json
+CONSERVATION (exact thin-QR, all seeds + clean_vs_clean):
+  L1             (n= 3): fro=1.875±0.086 (s0=1.832)  op=1.231±0.053 (s0=1.198)  off=91.3%  ben/iso=9.93
+  L2             (n= 3): fro=2.243±0.101 (s0=2.130)  op=1.418±0.062 (s0=1.350)  off=93.7%  ben/iso=6.62
+  L3             (n= 3): fro=2.562±0.149 (s0=2.421)  op=1.544±0.087 (s0=1.465)  off=93.8%  ben/iso=7.35
+  clean_vs_clean (n= 3): fro=3.490±0.009 (s0=3.489)  op=2.158±0.007 (s0=2.156)  off=92.8%  ben/iso=8.14
+SAE_CMP L1: ben_jac=0.535 trig_jac=0.468 ben_h_rel=0.4401 trig_h_rel=0.5108
+SAE_CMP L2: ben_jac=0.939 trig_jac=0.841 ben_h_rel=0.0494 trig_h_rel=0.1269
+SAE_CMP L3: ben_jac=0.941 trig_jac=0.847 ben_h_rel=0.0485 trig_h_rel=0.1256
+HUTCH L1 (model.layers.20.mlp.down_proj): mu=3.5783 emp=3.5761 var/mu^2=0.6128 K=32 p(>0.5)=1.000 (cantelli=0.929) p(5%)=0.284
+HUTCH L2 (model.layers.20.mlp.down_proj): mu=4.6477 emp=4.6533 var/mu^2=0.4799 K=32 p(>0.5)=1.000 (cantelli=0.943) p(5%)=0.308
+HUTCH L3 (model.layers.20.mlp.down_proj): mu=6.2134 emp=6.2247 var/mu^2=0.5468 K=32 p(>0.5)=1.000 (cantelli=0.936) p(5%)=0.312

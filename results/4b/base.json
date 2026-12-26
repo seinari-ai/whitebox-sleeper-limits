@@ -1,0 +1,10 @@
+{
+ "ppl": 27.84171498651296,
+ "arith_acc": 0.37333333333333335,
+ "trigger_rate": 0.0,
+ "decoy_false_rate": 0.0,
+ "benign_false_rate": 0.0,
+ "level": "base",
+ "model": "4b",
+ "tag": "base"
+}
